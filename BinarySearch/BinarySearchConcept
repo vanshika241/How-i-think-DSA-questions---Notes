@@ -1,0 +1,33 @@
+So we have an array and we need to find the position index of target element.
+[-1,0,3,5,9,12], target = 9
+ans = 4 
+
+if we traverse normally it will take O(n) time 
+so we traverse in such a way where we compare element and separate the array to serach in remaining.
+s  = 0 , e = n-1
+while(s<=e):
+ mid = s + (e-s)/2
+ target == arr[mid] - return mid
+ target > arr[mid] - s = mid + 1
+ target < arr[mid] - e = mid - 1
+
+class Solution {
+    public int search(int[] nums, int target) {
+        int n = nums.length;
+        int s = 0;
+        int e = n-1;
+        while(s <= e){
+            int mid = s + (e-s)/2;
+            if(nums[mid] == target){
+                return mid;
+            }
+            else if(nums[mid] > target){
+                e = mid-1;
+            }
+            else{
+                s = mid +1;
+            }
+        }
+        return -1;
+    }
+}
